@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SportsDB Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fondo animado -->
+  <div class="bg-animation" id="bgAnimation"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <img src="img/logo.png" alt="Logo" class="logo" onerror="this.style.display='none'"/>
+      <div class="header-right">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
+      </div>
+    </header>
+
+    <!-- Título -->
+    <h1 class="title" id="mainTitle">🏆 Explorador de Deportistas</h1>
+    <p class="subtitle" id="mainSubtitle">Busca tu atleta favorito en cualquier deporte</p>
+
+    <!-- Buscador -->
+    <div class="search-section">
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Escribe un nombre... ej: Messi, LeBron..."
+          autocomplete="off"
+          oninput="onSearchInput()"
+        />
+        <button class="search-btn" id="searchBtn" onclick="searchPlayer()">🔍 <span id="btnSearch">Buscar</span></button>
+      </div>
+      <!-- Sugerencias autocomplete -->
+      <div class="suggestions" id="suggestions"></div>
+
+      <div class="action-btns">
+        <button class="random-btn" id="randomBtn" onclick="randomPlayer()">🎲 <span id="btnRandom">Aleatorio</span></button>
+        <button class="clear-btn" id="clearBtn" onclick="clearResults()">🔄 <span id="btnClear">Limpiar</span></button>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p id="loadingText">Buscando atleta...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Resultado -->
+    <div class="result-card" id="resultCard"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
